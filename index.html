@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Digital Aromacos | Axion380</title>
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- VARIABLES Y RESET --- */
+        :root {
+            --primary: #111111;    /* Negro Profundo */
+            --secondary: #c5a059;  /* Dorado Ambar */
+            --light: #f4f4f4;      /* Blanco Humo */
+            --white: #ffffff;
+            --gray: #333333;
+            --text-body: #4a4a4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light);
+            color: var(--text-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- UTILIDADES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-center { text-align: center; }
+        .text-gold { color: var(--secondary); }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: var(--secondary);
+            color: var(--white);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--secondary);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--secondary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1616400619175-5beda3a17896?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        /* --- DIAGNOSTICO --- */
+        .diagnosis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- SOLUCION / FEATURES --- */
+        .features {
+            background-color: var(--white);
+        }
+
+        .feature-row {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .feature-row:last-child { margin-bottom: 0; }
+        .feature-row:nth-child(even) { flex-direction: row-reverse; }
+
+        .feature-content { flex: 1; }
+        
+        .feature-image {
+            flex: 1;
+            height: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            background-color: #f0f0f0; /* Fondo neutro para imágenes contenidas */
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Cambiado a contain para ver el dashboard completo si se prefiere, pero cover llena mejor el espacio */
+            cursor: zoom-in; /* Cursor de lupa */
+            transition: transform 0.3s ease;
+        }
+
+        .feature-image img:hover {
+            transform: scale(1.02);
+        }
+
+        /* CAROUSEL STYLES */
+        .carousel-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .carousel-slide.active {
+            display: block;
+            animation: fadeEffect 1s;
+        }
+
+        /* Ajuste específico para imágenes de dashboard dentro del carrusel */
+        .carousel-slide img {
+             object-fit: contain; /* Para que se vea todo el dashboard */
+             background-color: #333; /* Fondo oscuro para resaltar el dashboard */
+        }
+
+        @keyframes fadeEffect {
+            from {opacity: 0.4}
+            to {opacity: 1}
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            z-index: 5;
+        }
+
+        .carousel-btn:hover { background-color: var(--secondary); }
+        .prev { left: 15px; }
+        .next { right: 15px; }
+
+        /* --- LIGHTBOX (ZOOM) --- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.show {
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-close:focus {
+            color: var(--secondary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* --- PORTFOLIO --- */
+        .portfolio {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .portfolio h2 { color: var(--white); }
+        .portfolio p.intro { color: #aaa; margin-bottom: 50px; }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .portfolio-item:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--secondary);
+        }
+
+        .portfolio-item h4 {
+            color: var(--secondary);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .portfolio-item p {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+        
+        .portfolio-item a {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        /* --- COMPARATIVA --- */
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 50px;
+            background: var(--white);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .pricing-table th, .pricing-table td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .pricing-table th {
+            background-color: var(--primary);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .pricing-table tr:last-child td { border-bottom: none; }
+        .pricing-table tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #000;
+            color: var(--white);
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        footer h2 { color: var(--secondary); margin-bottom: 20px; }
+        .contact-details { font-size: 1.2rem; margin-top: 20px; }
+        .contact-details i { margin: 0 10px; color: var(--secondary); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .feature-row { flex-direction: column !important; gap: 30px; }
+            .feature-image { width: 100%; height: 250px; }
+            .pricing-table { display: block; overflow-x: auto; }
+            .carousel-btn { width: 35px; height: 35px; font-size: 14px; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="container">
+            <div class="subtitle">Propuesta Estratégica Axion380</div>
+            <h1>Aromacos: Evolución Digital</h1>
+            <p>De la tradición de 1952 a la potencia tecnológica del futuro.</p>
+            <a href="#solucion" class="btn">Ver la Visión</a>
+        </div>
+    </header>
+
+    <!-- INTRODUCCION -->
+    <section class="section-padding container text-center">
+        <h2>Un Legado de Calidad</h2>
+        <div style="width: 80px; height: 3px; background: var(--secondary); margin: 20px auto;"></div>
+        <p style="max-width: 800px; margin: 0 auto; font-size: 1.2rem;">
+            Aromacos es un referente indiscutible en Montevideo. Mi propuesta es simple: 
+            <strong>llevar esa excelencia física al entorno digital</strong>. 
+            Como desarrollador Fullstack en Axion380, ofrezco no solo un sitio web, sino un ecosistema completo de gestión.
+        </p>
+    </section>
+
+    <!-- DIAGNOSTICO -->
+    <section class="section-padding" style="background-color: #eaeaea;">
+        <div class="container">
+            <h2 class="text-center">Diagnóstico Actual</h2>
+            <div class="diagnosis-grid">
+                <div class="card">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <h3>Web Obsoleta</h3>
+                    <p>El sitio actual no refleja la calidad de la marca y no está optimizado para ventas en celulares, perdiendo clientes potenciales cada día.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <h3>Cuellos de Botella</h3>
+                    <p>La gestión manual de pedidos por WhatsApp satura al equipo y aumenta el riesgo de errores humanos en la toma de pedidos.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-database"></i>
+                    <h3>Datos Dispersos</h3>
+                    <p>Falta de una base de datos centralizada de clientes e historial de compras, vital para estrategias de marketing y fidelización.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUCION / VISION -->
+    <section id="solucion" class="section-padding features">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 60px;">
+                <h2 class="text-gold">La Solución Axion380</h2>
+                <p>Tecnología Fullstack sin complicaciones.</p>
+            </div>
+
+            <!-- Feature 1: Web (CAROUSEL 1 - WEB - UPDATED) -->
+            <div class="feature-row">
+                <div class="feature-content">
+                    <h3>Propuesta E-commerce Vitrina</h3>
+                    <p>Una exhibición digital premium que conecta directamente con su gestión.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> <strong>Vitrina Digital:</strong> Catálogo visual inmersivo para destacar la calidad de las esencias.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Navegación Intuitiva:</strong> Facilita al cliente encontrar y elegir productos rápidamente.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Integración Total:</strong> Lo que el cliente ve en la vitrina se sincroniza con su stock y gestión de pedidos.</li>
+                    </ul>
+                </div>
+                <!-- Carousel Web Container -->
+                <div class="feature-image carousel-container" id="carousel-web">
+                    <div class="carousel-slide active">
+                        <img src="https://i.imgur.com/lJbEQXo.png" alt="E-commerce Vitrina 1" onclick="openLightbox(this)">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://i.imgur.com/MSjMDy0.png" alt="E-commerce Vitrina 2" onclick="openLightbox(this)">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://i.imgur.com/PP2anPU.png" alt="Integración Dashboard 1" onclick="openLightbox(this)">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://i.imgur.com/M44LEt9.png" alt="Integración Dashboard 2" onclick="openLightbox(this)">
+                    </div>
+                    
+                    <!-- Navigation Buttons -->
+                    <button class="carousel-btn prev" onclick="moveSlide(-1, 'carousel-web')">&#10094;</button>
+                    <button class="carousel-btn next" onclick="moveSlide(1, 'carousel-web')">&#10095;</button>
+                </div>
+            </div>
+
+            <!-- Feature 2: Dashboard (CAROUSEL 2 - DASHBOARD) -->
+            <div class="feature-row">
+                <div class="feature-content">
+                    <h3>Dashboard de Control (Kanban)</h3>
+                    <p>Adiós al papel y lápiz. Gestione los pedidos visualmente.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> Vista tablero: De "Nuevo" a "Entregado".</li>
+                        <li><i class="fa-solid fa-check"></i> Base de datos histórica de clientes.</li>
+                        <li><i class="fa-solid fa-check"></i> Métricas de ventas en tiempo real.</li>
+                    </ul>
+                </div>
+                <!-- Carousel Dashboard Container -->
+                <div class="feature-image carousel-container" id="carousel-dashboard">
+                    <div class="carousel-slide active">
+                        <img src="https://i.imgur.com/PP2anPU.png" alt="Dashboard Kanban" onclick="openLightbox(this)">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://i.imgur.com/M44LEt9.png" alt="Dashboard Detalle" onclick="openLightbox(this)">
+                    </div>
+                    
+                    <!-- Navigation Buttons -->
+                    <button class="carousel-btn prev" onclick="moveSlide(-1, 'carousel-dashboard')">&#10094;</button>
+                    <button class="carousel-btn next" onclick="moveSlide(1, 'carousel-dashboard')">&#10095;</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="section-padding portfolio">
+        <div class="container">
+            <div class="text-center">
+                <h2>Portafolio Axion380</h2>
+                <p class="intro">Proyectos reales, soluciones reales.</p>
+            </div>
+            
+            <div class="portfolio-grid">
+                <!-- Item 1 -->
+                <div class="portfolio-item">
+                    <h4><i class="fa-solid fa-utensils"></i> Test Estoque</h4>
+                    <p>Sistema completo de pedidos de comida y gestión para restaurantes.</p>
+                    <a href="https://testestoque.a380.com.br" target="_blank">testestoque.a380.com.br</a>
+                </div>
+                <!-- Item 2 -->
+                <div class="portfolio-item">
+                    <h4><i class="fa-solid fa-spray-can"></i> Kae Cheiros</h4>
+                    <p>Plataforma especializada en productos aromáticos y fragancias.</p>
+                    <a href="https://kaecheirosefragrancias.a380.com.br" target="_blank">kaecheirosefragrancias.a380.com.br</a>
+                </div>
+                <!-- Item 3 -->
+                <div class="portfolio-item">
+                    <h4><i class="fa-solid fa-shirt"></i> JW Confecções</h4>
+                    <p>E-commerce moderno para moda y textiles.</p>
+                    <a href="https://jwconfeccoes.axion380.com.br" target="_blank">jwconfeccoes.axion380.com.br</a>
+                </div>
+                <!-- Item 4 (RECTIFICADO) -->
+                <div class="portfolio-item">
+                    <h4><i class="fa-solid fa-calendar-check"></i> Vacancy-S</h4>
+                    <p>Sistema de agenda online para clínicas y consultorios.</p>
+                    <a href="https://vacancy-s.a380.com.br" target="_blank">vacancy-s.a380.com.br</a>
+                </div>
+                <!-- Item 5 -->
+                <div class="portfolio-item">
+                    <h4><i class="fa-solid fa-leaf"></i> NetZero</h4>
+                    <p>Soluciones tecnológicas para sostenibilidad.</p>
+                    <a href="https://netzero.a380.com.br" target="_blank">netzero.a380.com.br</a>
+                </div>
+                <!-- Item 6 -->
+                <div class="portfolio-item">
+                    <h4><i class="fa-solid fa-user"></i> Dona Bita</h4>
+                    <p>Sitio web comercial y de presentación.</p>
+                    <a href="https://donabita.a380.com.br" target="_blank">donabita.a380.com.br</a>
+                </div>
+                 <!-- Item 7 -->
+                 <div class="portfolio-item">
+                    <h4><i class="fa-solid fa-graduation-cap"></i> Edu Axion</h4>
+                    <p>Plataforma educativa y gestión de cursos.</p>
+                    <a href="https://edu.a380.com.br" target="_blank">edu.a380.com.br</a>
+                </div>
+                 <!-- Item 8 -->
+                 <div class="portfolio-item">
+                    <h4><i class="fa-solid fa-star"></i> Bella</h4>
+                    <p>Solución estética y comercial.</p>
+                    <a href="https://bella.a380.com.br" target="_blank">bella.a380.com.br</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCION: TECNOLOGIAS AVANZADAS (MOVIDO) -->
+    <section class="section-padding features">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 60px;">
+                <h2 class="text-gold">Tecnologías de IA y Automatización</h2>
+                <p>Soluciones avanzadas para escalar su negocio.</p>
+            </div>
+
+            <!-- Feature 4: Leads Capture (MOVED HERE) -->
+            <div class="feature-row">
+                <div class="feature-content">
+                    <h3>Captura de Clientes (Google My Business)</h3>
+                    <p>Centralice y potencie sus oportunidades de venta.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> Gestión de Leads desde búsquedas de Google.</li>
+                        <li><i class="fa-solid fa-check"></i> Panel de control para seguimiento de interesados.</li>
+                        <li><i class="fa-solid fa-check"></i> Integración directa para no perder ninguna oportunidad.</li>
+                    </ul>
+                </div>
+                <div class="feature-image">
+                    <img src="https://i.imgur.com/rIWEnP7.png" alt="Sistema de Captura de Leads" onclick="openLightbox(this)">
+                </div>
+            </div>
+
+            <!-- Feature 5: Electronic Signature (MOVED HERE) -->
+            <div class="feature-row">
+                <div class="feature-content">
+                    <h3>Firma Electrónica en WhatsApp</h3>
+                    <p>Cierre acuerdos al instante sin fricción.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> Firme documentos legales directamente en el chat.</li>
+                        <li><i class="fa-solid fa-check"></i> Experiencia fluida para proveedores y clientes.</li>
+                        <li><i class="fa-solid fa-check"></i> Seguridad y validez jurídica garantizada.</li>
+                    </ul>
+                </div>
+                <!-- Carousel Signature Container -->
+                <div class="feature-image carousel-container" id="carousel-signature">
+                    <div class="carousel-slide active">
+                        <img src="https://i.imgur.com/Vpj1Dqz.png" alt="Firma Electrónica 1" onclick="openLightbox(this)">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://i.imgur.com/HRKKzvG.jpeg" alt="Firma Electrónica 2" onclick="openLightbox(this)">
+                    </div>
+                    
+                    <!-- Navigation Buttons -->
+                    <button class="carousel-btn prev" onclick="moveSlide(-1, 'carousel-signature')">&#10094;</button>
+                    <button class="carousel-btn next" onclick="moveSlide(1, 'carousel-signature')">&#10095;</button>
+                </div>
+            </div>
+
+            <!-- Feature 6: Virtual Secretary IA (MOVED HERE) -->
+            <div class="feature-row">
+                <div class="feature-content">
+                    <h3>Secretaria Virtual IA 24/7</h3>
+                    <p>Inteligencia Artificial con empatía humana.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> Entiende audios y voz, y procesa documentos e imágenes.</li>
+                        <li><i class="fa-solid fa-check"></i> Responde con texto y audio con altísimo nivel de empatía.</li>
+                        <li><i class="fa-solid fa-check"></i> Estrategias de marketing integradas en cada respuesta.</li>
+                    </ul>
+                </div>
+                <div class="feature-image">
+                    <img src="https://i.imgur.com/Wud5hlR.png" alt="Secretaria Virtual IA" onclick="openLightbox(this)">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <img src="https://i.imgur.com/YPNwu7B.png" alt="Axion380 Logo" style="max-width: 180px; margin-bottom: 30px;">
+            <h2>Hablemos de Futuro</h2>
+            <p>Estoy listo para comenzar la transformación digital de Aromacos.</p>
+            <div class="contact-details">
+                <p>
+                    <i class="fa-solid fa-user"></i> Ari Dunski <br>
+                    <i class="fa-solid fa-envelope"></i> ari@axion380.com.br <br>
+                    <i class="fa-solid fa-globe"></i> axion380.com.br
+                </p>
+            </div>
+            <div style="margin-top: 40px; font-size: 0.8rem; color: #555;">
+                &copy; 2026 Axion380. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX OVERLAY -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // --- CAROUSEL LOGIC MULTI-INSTANCE ---
+        
+        // Objeto para rastrear el índice de cada carrusel independiente
+        let slideIndices = {
+            'carousel-web': 1,
+            'carousel-dashboard': 1,
+            'carousel-signature': 1 // Nuevo carrusel agregado
+        };
+        
+        // Función para mover slides de un carrusel específico
+        function moveSlide(n, carouselId) {
+            // Si el ID no existe en el índice (por seguridad), inicializarlo
+            if (!slideIndices.hasOwnProperty(carouselId)) {
+                slideIndices[carouselId] = 1;
+            }
+            showSlides(slideIndices[carouselId] += n, carouselId);
+        }
+
+        function showSlides(n, carouselId) {
+            let i;
+            // Buscar el contenedor específico por ID
+            let container = document.getElementById(carouselId);
+            if (!container) return; // Salir si no se encuentra el contenedor
+
+            // Buscar slides SOLO dentro de este contenedor
+            let slides = container.getElementsByClassName("carousel-slide");
+            
+            if (n > slides.length) {slideIndices[carouselId] = 1}    
+            if (n < 1) {slideIndices[carouselId] = slides.length}
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+                slides[i].classList.remove('active');
+            }
+            
+            slides[slideIndices[carouselId]-1].style.display = "block";  
+            slides[slideIndices[carouselId]-1].classList.add('active');
+        }
+
+        // --- LIGHTBOX LOGIC ---
+        function openLightbox(imgElement) {
+            const lightbox = document.getElementById("lightbox");
+            const lightboxImg = document.getElementById("lightbox-img");
+            
+            lightbox.style.display = "flex";
+            // Use setTimeout to allow display:flex to apply before opacity transition
+            setTimeout(() => {
+                lightbox.classList.add("show");
+            }, 10);
+            
+            lightboxImg.src = imgElement.src;
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById("lightbox");
+            lightbox.classList.remove("show");
+            setTimeout(() => {
+                lightbox.style.display = "none";
+            }, 300);
+        }
+
+        // Close lightbox when clicking outside the image
+        document.getElementById("lightbox").addEventListener("click", function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+    </script>
+
+</body>
+</html>
